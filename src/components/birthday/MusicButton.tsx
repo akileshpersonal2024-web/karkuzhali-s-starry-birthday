@@ -9,12 +9,12 @@ export function MusicButton({ playing, onToggle }: { playing: boolean; onToggle:
       onClick={onToggle}
       aria-label={playing ? "Pause music" : "Play music"}
       aria-pressed={playing}
-      className="fixed right-4 bottom-4 z-40 flex cursor-pointer items-center gap-3 rounded-full border border-border bg-card/90 py-2 pr-4 pl-2 text-sm font-medium text-card-foreground shadow-pop backdrop-blur-md transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden sm:right-6 sm:bottom-6"
+      className="pointer-events-auto flex h-11 cursor-pointer items-center gap-2 rounded-full border border-border bg-card/80 pr-3 pl-1.5 text-sm font-medium text-card-foreground shadow-pop backdrop-blur-md transition-transform hover:scale-105 focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden"
     >
-      <span className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-        {playing ? <Pause className="size-5" /> : <Play className="size-5 translate-x-0.5" />}
+      <span className="flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        {playing ? <Pause className="size-4" /> : <Play className="size-4 translate-x-0.5" />}
       </span>
-      <span className="flex h-5 items-end gap-0.5" aria-hidden="true">
+      <span className="flex h-4 items-end gap-0.5" aria-hidden="true">
         {[0, 1, 2, 3].map((bar) => (
           <span
             key={bar}
@@ -23,7 +23,6 @@ export function MusicButton({ playing, onToggle }: { playing: boolean; onToggle:
           />
         ))}
       </span>
-      <span>{playing ? "Music on" : "Play music"}</span>
     </button>
   );
 }

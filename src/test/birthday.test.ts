@@ -1,30 +1,37 @@
 import { describe, expect, it } from "vitest";
 
-import { getBirthdayStatus } from "@/lib/birthday";
+import { canEnter, getPartyStatus, PREVIEW_CODE } from "@/lib/birthday";
 
-describe("birthday countdown", () => {
-  it("counts down to 20 December when the birthday is still ahead this year", () => {
-    const status = getBirthdayStatus(new Date(2026, 11, 19, 5, 14, 0));
+describe("birthday lock", () => {
+  it("stays locked and counts down before 20 December", () => {
+    const now = new Date(2026, 11, 19, 5, 14, 0);
+    const status = getPartyStatus(now);
 
-    expect(status.isToday).toBe(false);
-    expect(status.age).toBe(20);
+    expect(status.unlocked).toBe(false);
     expect([status.days, status.hours, status.minutes, status.seconds]).toEqual([0, 18, 46, 0]);
+    expect(canEnter(now)).toBe(false);
+    expect(canEnter(new Date(2026, 11, 19, 23, 59, 59))).toBe(false);
   });
 
-  it("celebrates all day on 20 December instead of counting down", () => {
-    const status = getBirthdayStatus(new Date(2026, 11, 20, 23, 59, 59));
+  it("opens at midnight on 20 December, when she turns 19", () => {
+    const now = new Date(2026, 11, 20, 0, 0, 0);
+    const status = getPartyStatus(now);
 
-    expect(status.isToday).toBe(true);
-    expect(status.age).toBe(20);
-    expect(status.days + status.hours + status.minutes + status.seconds).toBe(0);
+    expect(status.unlocked).toBe(true);
+    expect(status.age).toBe(19);
+    expect(canEnter(now)).toBe(true);
   });
 
-  it("moves on to next year's birthday once the day has passed", () => {
-    const status = getBirthdayStatus(new Date(2026, 11, 21, 0, 0, 0));
+  it("stays open after the birthday has passed", () => {
+    expect(canEnter(new Date(2026, 11, 25, 12, 0, 0))).toBe(true);
+    expect(canEnter(new Date(2027, 5, 1))).toBe(true);
+  });
 
-    expect(status.isToday).toBe(false);
-    expect(status.target.getFullYear()).toBe(2027);
-    expect(status.age).toBe(21);
-    expect(status.days).toBe(364);
+  it("lets only the secret preview code skip the countdown", () => {
+    const before = new Date(2026, 11, 19, 5, 14, 0);
+
+    expect(canEnter(before, PREVIEW_CODE)).toBe(true);
+    expect(canEnter(before, "wrong-code")).toBe(false);
+    expect(canEnter(before, "")).toBe(false);
   });
 });

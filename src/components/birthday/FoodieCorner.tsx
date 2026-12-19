@@ -3,7 +3,6 @@ import { useState, type ReactNode } from "react";
 import { FOOD_NOTES, type FoodNote } from "@/lib/messages";
 import { cn } from "@/lib/utils";
 
-import { Section } from "./Reveal";
 
 function Face({ x, y }: { x: number; y: number }) {
   return (
@@ -89,25 +88,25 @@ const FOOD_ART: Record<FoodNote["id"], ReactNode> = {
 function FoodCard({ note }: { note: FoodNote }) {
   const [flipped, setFlipped] = useState(false);
   return (
-    <li className="flip-scene h-64">
+    <li className="flip-scene h-40 sm:h-44">
       <button
         type="button"
         onClick={() => setFlipped((value) => !value)}
         aria-pressed={flipped}
         aria-label={flipped ? `${note.name}: ${note.message}` : `${note.name}. ${note.front}`}
         className={cn(
-          "group relative block size-full cursor-pointer rounded-3xl flip-inner focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden",
+          "group relative block size-full cursor-pointer rounded-2xl flip-inner focus-visible:ring-3 focus-visible:ring-ring focus-visible:outline-hidden",
           flipped && "flip-back",
         )}
       >
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-card/80 p-5 shadow-pop flip-face">
-          <svg viewBox="0 0 100 100" className="size-28 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true">
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-1 rounded-2xl border border-border bg-card/90 p-3 shadow-pop flip-face">
+          <svg viewBox="0 0 100 100" className="size-16 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" aria-hidden="true">
             {FOOD_ART[note.id]}
           </svg>
-          <span className="text-lg font-semibold">{note.name}</span>
-          <span className="font-hand text-xl text-accent">{note.front}</span>
+          <span className="font-semibold">{note.name}</span>
+          <span className="font-hand text-lg leading-tight text-accent">{note.front}</span>
         </span>
-        <span className="absolute inset-0 flex items-center justify-center rounded-3xl bg-primary p-6 text-center text-lg font-medium text-pretty text-primary-foreground shadow-pop flip-face flip-back">
+        <span className="absolute inset-0 flex items-center justify-center rounded-2xl bg-primary p-3 text-center text-sm font-medium sm:text-base text-pretty text-primary-foreground shadow-pop flip-face flip-back">
           {note.message}
         </span>
       </button>
@@ -115,19 +114,12 @@ function FoodCard({ note }: { note: FoodNote }) {
   );
 }
 
-export function FoodieCorner() {
+export function FoodCards() {
   return (
-    <Section
-      id="foodie"
-      kicker="For my favourite foodie"
-      title="The foodie corner"
-      intro="Every snack here has something to say to you. Tap one to hear it out."
-    >
-      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {FOOD_NOTES.map((note) => (
-          <FoodCard key={note.id} note={note} />
-        ))}
-      </ul>
-    </Section>
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+      {FOOD_NOTES.map((note) => (
+        <FoodCard key={note.id} note={note} />
+      ))}
+    </ul>
   );
 }

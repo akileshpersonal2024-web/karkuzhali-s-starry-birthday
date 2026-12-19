@@ -1,19 +1,10 @@
-import { Heart } from "./Doodles";
+import { seeded } from "@/lib/seeded";
 
-/** Small seeded generator so the server and the browser draw the same sky. */
-function seeded(seed: number) {
-  let a = seed;
-  return () => {
-    a = (a + 0x6d2b79f5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { Heart } from "./Doodles";
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
-const rand = seeded(20122006);
+const rand = seeded(20122007);
 const STARS = Array.from({ length: 110 }, (_, i) => ({
   id: i,
   left: round(rand() * 100),

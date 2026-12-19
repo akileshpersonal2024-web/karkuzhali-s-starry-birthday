@@ -30,6 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- The whole site is one page (`src/routes/index.tsx`) made of section components in `src/components/birthday/`. Why: it is a single scrolling gift, not a multi-page app.
+- The site is one route (`src/routes/index.tsx`): a persistent 3D canvas (`src/components/world/`) with one HTML panel per page on top (`src/components/birthday/`); pages are steps in the `src/lib/journey.ts` store, not routes. Why: the camera flies between pages without reloading, and pages must stay locked in order.
+- The lock lives in `src/lib/birthday.ts` (`canEnter`): nothing past page 0 renders until the countdown ends or the preview code is in the address. Why: the gift must stay a surprise.
 - All editable words and photos live in `src/lib/` (`birthday.ts`, `messages.ts`, `photos.ts`); components hold no copy of their own beyond labels. Why: the owner edits text and photos by hand.
 - Photos and music are plain files under `public/photos` and `public/audio`. Why: the owner adds photos by dropping files in.
+- The 3D world is built on three.js with the `3d-game` skill. Before any change to the world, its rendering or its performance, small fixes included, read that skill when it is in your skill list. Why: flicker, freezes and lag in a three.js scene have causes that the obvious fix misses.
+- Never use drei `<Sparkles>` in the world; use `Fireflies` in `src/components/world/Stations.tsx`. Why: its shader divides by zero at a speck's centre, which with the glow pass turns whole frames black at random.
+- Blank-frame check (dev only): set `window.__probeFrame = true`, then read `window.__probeResult` (average brightness of the finished frame; 0 means blank). Why: screenshots cannot tell a blank frame from a slow one.
