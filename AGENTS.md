@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The whole site is one page (`src/routes/index.tsx`) made of section components in `src/components/birthday/`. Why: it is a single scrolling gift, not a multi-page app.
+- All editable words and photos live in `src/lib/` (`birthday.ts`, `messages.ts`, `photos.ts`); components hold no copy of their own beyond labels. Why: the owner edits text and photos by hand.
+- Photos and music are plain files under `public/photos` and `public/audio`. Why: the owner adds photos by dropping files in.
